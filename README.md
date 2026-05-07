@@ -91,15 +91,37 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Run the server (defaults in code: host `0.0.0.0`, port `8000`):
+### Configure environment variables
+
+Copy `.env.example` to `.env` and fill in your MySQL credentials. The service reads:
+
+```
+MYSQL_HOST       # default: localhost
+MYSQL_PORT       # default: 3306
+MYSQL_USER       # default: root
+MYSQL_PASSWORD   # default: ""
+MYSQL_DATABASE   # default: classicmodels
+```
+
+### Load the `classicmodels` sample database (one-time)
+
+The repo ships with `mysqlsampledatabase.sql` (creates the database, all tables, and seed data):
+
+```bash
+mysql -u root -p < mysqlsampledatabase.sql
+```
+
+### Run the server
 
 ```bash
 python -m app.main
 ```
 
-Open your Jupyter Notebook (install Jupyter in your environment if needed: `pip install notebook` or `pip install jupyterlab`), run the server in another terminal if your cells call HTTP endpoints, then execute the notebook cells top to bottom.
+Defaults: host `0.0.0.0`, port `8000`. Open `/docs` for interactive Swagger UI.
 
-Interactive docs: open `/docs` once the server is running.
+### Run the Task 6 notebook
+
+Install Jupyter (`pip install notebook`), then open `tests/classicmodels_demo.ipynb`. Part A runs without a server; Part B requires the server running in another terminal.
 
 ## Academic integrity
 
